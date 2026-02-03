@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Monthsary Surprise 💕</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #ffb6c1, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive;
+  overflow: hidden;
+}
+
+.container {
+  width: 330px;
+  height: 520px;
+  background: #fff0f6;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(255,105,180,.4);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* screens */
+.screen {
+  opacity: 0;
+  transform: scale(.95);
+  pointer-events: none;
+  transition: all .6s ease;
+  position: absolute;
+  inset: 0;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* sticker container */
+.sticker-zone {
+  position: relative;
+  height: 120px;
+  margin-bottom: 10px;
+}
+
+/* stickers */
+.sticker {
+  position: absolute;
+  font-size: 48px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.15));
+}
+
+/* left + right entry */
+.sticker.left {
+  left: -60px;
+  animation: slideLeft 1.2s forwards, float 3s infinite ease-in-out 1.2s;
+}
+
+.sticker.right {
+  right: -60px;
+  animation: slideRight 1.2s forwards, float 3s infinite ease-in-out 1.2s;
+}
+
+@keyframes slideLeft {
+  to { left: 60px; }
+}
+
+@keyframes slideRight {
+  to { right: 60px; }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* buttons */
+button {
+  background: hotpink;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* password */
+.password span {
+  font-size: 26px;
+  margin: 5px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+/* envelopes */
+.envelopes {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.envelope {
+  font-size: 50px;
+  cursor: pointer;
+  animation: wiggle 1.5s infinite;
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(6deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+/* gift pop */
+.gift {
+  font-size: 80px;
+  animation: pop .6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <div class="sticker-zone">
+    <div class="sticker left">🐻</div>
+    <div class="sticker right">💖</div>
+  </div>
+  <h2>Hi my love 💕</h2>
+  <p>I made this just for you</p>
+  <button onclick="go('s2')">Continue →</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <div class="sticker-zone">
+    <div class="sticker left">🔐</div>
+    <div class="sticker right">✨</div>
+  </div>
+  <p>Password = our monthsary</p>
+
+  <div class="password">
+    <span id="d1">*</span>
+    <span id="d2">*</span>
+    <span id="d3">*</span>
+    <span id="d4">*</span>
+  </div>
+
+  <div class="keypad">
+    <button onclick="press(1)">1</button>
+    <button onclick="press(2)">2</button>
+    <button onclick="press(3)">3</button>
+    <button onclick="press(4)">4</button>
+    <button onclick="press(5)">5</button>
+    <button onclick="press(6)">6</button>
+    <button onclick="press(7)">7</button>
+    <button onclick="press(8)">8</button>
+    <button onclick="press(9)">9</button>
+    <button onclick="clearPass()">⌫</button>
+    <button onclick="press(0)">0</button>
+  </div>
+</div>
+
+<!-- WRONG -->
+<div class="screen" id="wrong">
+  <div class="sticker-zone">
+    <div class="sticker left">🥺</div>
+    <div class="sticker right">💔</div>
+  </div>
+  <h3>Try again my love</h3>
+  <button onclick="reset()">Restart</button>
+</div>
+
+<!-- SUCCESS -->
+<div class="screen" id="success">
+  <div class="sticker-zone">
+    <div class="sticker left">🎉</div>
+    <div class="sticker right">💞</div>
+  </div>
+  <h3>You remembered 🥹</h3>
+  <button onclick="go('gifts')">→</button>
+</div>
+
+<!-- GIFTS -->
+<div class="screen" id="gifts">
+  <div class="sticker-zone">
+    <div class="sticker left">🎁</div>
+    <div class="sticker right">🎀</div>
+  </div>
+  <p>I have 3 gifts for you</p>
+
+  <div class="envelopes">
+    <div class="envelope" onclick="openGift('🤗')">💌</div>
+    <div class="envelope" onclick="openGift('💕')">💌</div>
+    <div class="envelope" onclick="openGift('😘')">💌</div>
+  </div>
+</div>
+
+<!-- GIFT RESULT -->
+<div class="screen" id="giftResult">
+  <div class="gift" id="giftEmoji"></div>
+  <h3>You chose this 💖</h3>
+</div>
+
+</div>
+
+<script>
+const correct = "0708";
+let input = "";
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function press(n){
+  if(input.length >= 4) return;
+  input += n;
+  updateDots();
+  if(input.length === 4) setTimeout(check, 300);
+}
+
+function updateDots(){
+  for(let i=1;i<=4;i++){
+    document.getElementById("d"+i).textContent = input[i-1] ? "❤️" : "*";
+  }
+}
+
+function clearPass(){
+  input = input.slice(0,-1);
+  updateDots();
+}
+
+function check(){
+  input === correct ? go('success') : go('wrong');
+}
+
+function reset(){
+  input = "";
+  updateDots();
+  go('s1');
+}
+
+function openGift(e){
+  document.getElementById("giftEmoji").textContent = e;
+  go('giftResult');
+}
+</script>
+
+</body>
+</html>
